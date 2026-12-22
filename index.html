@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Haven | Restaurant</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #d4af37;
+    --dark: #1a1a1a;
+    --dark-alt: #232323;
+  }
+  body { font-family: 'Poppins', sans-serif; background: #fff; color: #333; }
+  h1, h2, h3, .brand { font-family: 'Playfair Display', serif; }
+
+  /* Navbar */
+  .navbar { background: var(--dark); padding: 15px 0; transition: 0.3s; }
+  .navbar .brand { color: var(--primary); font-size: 1.8rem; font-weight: 700; }
+  .navbar .nav-link { color: #fff; margin: 0 10px; font-weight: 500; }
+  .navbar .nav-link:hover { color: var(--primary); }
+
+  /* Hero */
+  .hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+  }
+  .hero h1 { font-size: 3.5rem; font-weight: 700; }
+  .hero p { font-size: 1.2rem; margin: 20px 0 30px; }
+  .btn-primary-custom {
+    background: var(--primary); border: none; color: #1a1a1a;
+    padding: 12px 35px; font-weight: 600; border-radius: 30px; transition: 0.3s;
+  }
+  .btn-primary-custom:hover { background: #b8952c; color: #fff; }
+
+  /* Section titles */
+  .section-title { text-align: center; margin-bottom: 50px; }
+  .section-title span { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.9rem; }
+  .section-title h2 { font-size: 2.5rem; margin-top: 10px; }
+
+  /* About */
+  .about-section { padding: 100px 0; }
+  .about-img { border-radius: 10px; overflow: hidden; }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Menu */
+  .menu-section { padding: 100px 0; background: #f9f7f2; }
+  .menu-card {
+    background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: 0.3s;
+  }
+  .menu-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+  .menu-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+  .menu-card h5 { display: flex; justify-content: space-between; font-weight: 600; }
+  .menu-card .price { color: var(--primary); }
+  .nav-pills .nav-link.active { background: var(--primary); color: #fff; }
+  .nav-pills .nav-link { color: #333; font-weight: 500; }
+
+  /* Chef / Team */
+  .team-section { padding: 100px 0; }
+  .team-card { text-align: center; }
+  .team-card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+  .team-card .social a { color: var(--dark); margin: 0 8px; }
+  .team-card .social a:hover { color: var(--primary); }
+
+  /* Reservation */
+  .reservation-section {
+    padding: 100px 0;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1600') center/cover;
+    color: #fff;
+  }
+  .reservation-section .form-control, .reservation-section .form-select {
+    padding: 12px; border-radius: 6px; border: none;
+  }
+
+  /* Testimonials */
+  .testimonial-section { padding: 100px 0; background: #f9f7f2; }
+  .testimonial-card { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+  .testimonial-card .stars { color: var(--primary); margin-bottom: 10px; }
+
+  /* Footer */
+  footer { background: var(--dark); color: #ccc; padding: 60px 0 20px; }
+  footer h5 { color: var(--primary); margin-bottom: 20px; }
+  footer a { color: #ccc; text-decoration: none; }
+  footer a:hover { color: var(--primary); }
+  .footer-bottom { border-top: 1px solid #333; margin-top: 40px; padding-top: 20px; text-align: center; font-size: 0.9rem; }
+  .social-icons a {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px; background: #333; border-radius: 50%; margin-right: 8px; color: #fff;
+  }
+  .social-icons a:hover { background: var(--primary); color: #1a1a1a; }
+
+  /* Back to top */
+  #backToTop {
+    position: fixed; bottom: 25px; right: 25px; display: none; z-index: 999;
+    background: var(--primary); color: #1a1a1a; border: none; width: 45px; height: 45px; border-radius: 50%;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand brand" href="#home">Spice Haven</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#chefs">Chefs</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reservation">Reservation</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container">
+    <h1 data-aos="fade-up">Fine Dining, Unforgettable Flavours</h1>
+    <p>Experience authentic cuisine crafted with passion, served with love.</p>
+    <a href="#reservation" class="btn btn-primary-custom">Book a Table</a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=800" alt="Restaurant interior">
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <span class="text-warning fw-semibold text-uppercase">Our Story</span>
+        <h2 class="mt-2 mb-3">A Taste of Tradition Since 2005</h2>
+        <p>Spice Haven brings together the finest local ingredients and time-honoured recipes to create a dining experience that feels like home, with the elegance of fine dining.</p>
+        <div class="row mt-4">
+          <div class="col-6">
+            <h3 class="text-warning">18+</h3>
+            <p>Years of Experience</p>
+          </div>
+          <div class="col-6">
+            <h3 class="text-warning">50+</h3>
+            <p>Signature Dishes</p>
+          </div>
+        </div>
+        <a href="#menu" class="btn btn-dark px-4">View Menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Menu -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-title">
+      <span>Our Menu</span>
+      <h2>Delicious &amp; Fresh Dishes</h2>
+    </div>
+
+    <ul class="nav nav-pills justify-content-center mb-5" id="menuTabs">
+      <li class="nav-item"><button class="nav-link active" data-filter="all">All</button></li>
+      <li class="nav-item"><button class="nav-link" data-filter="starter">Starters</button></li>
+      <li class="nav-item"><button class="nav-link" data-filter="main">Main Course</button></li>
+      <li class="nav-item"><button class="nav-link" data-filter="dessert">Desserts</button></li>
+      <li class="nav-item"><button class="nav-link" data-filter="drinks">Drinks</button></li>
+    </ul>
+
+    <div class="row" id="menuGrid">
+      <div class="col-md-4 menu-item" data-cat="starter">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?q=80&w=500" alt="Paneer Tikka">
+          <h5>Paneer Tikka <span class="price">₹220</span></h5>
+          <p>Char-grilled cottage cheese marinated in spiced yogurt.</p>
+        </div>
+      </div>
+      <div class="col-md-4 menu-item" data-cat="starter">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=500" alt="Spring Rolls">
+          <h5>Veg Spring Rolls <span class="price">₹180</span></h5>
+          <p>Crispy rolls stuffed with fresh vegetables and herbs.</p>
+        </div>
+      </div>
+      <div class="col-md-4 menu-item" data-cat="main">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=500" alt="Butter Chicken">
+          <h5>Butter Chicken <span class="price">₹350</span></h5>
+          <p>Rich, creamy tomato gravy with tender chicken pieces.</p>
+        </div>
+      </div>
+      <div class="col-md-4 menu-item" data-cat="main">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?q=80&w=500" alt="Biryani">
+          <h5>Chicken Biryani <span class="price">₹300</span></h5>
+          <p>Fragrant basmati rice layered with spiced chicken.</p>
+        </div>
+      </div>
+      <div class="col-md-4 menu-item" data-cat="dessert">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=500" alt="Gulab Jamun">
+          <h5>Gulab Jamun <span class="price">₹120</span></h5>
+          <p>Soft milk dumplings soaked in rose-flavoured syrup.</p>
+        </div>
+      </div>
+      <div class="col-md-4 menu-item" data-cat="drinks">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?q=80&w=500" alt="Mango Lassi">
+          <h5>Mango Lassi <span class="price">₹90</span></h5>
+          <p>Chilled yogurt drink blended with fresh mango pulp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chefs -->
+<section class="team-section" id="chefs">
+  <div class="container">
+    <div class="section-title">
+      <span>Meet The Team</span>
+      <h2>Our Expert Chefs</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=500" alt="Chef Arun">
+          <h5>Arun Kumar</h5>
+          <p class="text-muted">Head Chef</p>
+          <div class="social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?q=80&w=500" alt="Chef Priya">
+          <h5>Priya Menon</h5>
+          <p class="text-muted">Pastry Chef</p>
+          <div class="social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1595475207225-428b62bda831?q=80&w=500" alt="Chef Karthik">
+          <h5>Karthik Raja</h5>
+          <p class="text-muted">Sous Chef</p>
+          <div class="social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reservation -->
+<section class="reservation-section" id="reservation">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 mx-auto text-center mb-5">
+        <span class="text-warning fw-semibold text-uppercase">Reservation</span>
+        <h2 class="mt-2">Book Your Table</h2>
+      </div>
+    </div>
+    <form class="row g-3 col-lg-8 mx-auto" id="reservationForm">
+      <div class="col-md-6">
+        <input type="text" class="form-control" placeholder="Your Name" required>
+      </div>
+      <div class="col-md-6">
+        <input type="email" class="form-control" placeholder="Email Address" required>
+      </div>
+      <div class="col-md-4">
+        <input type="date" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <input type="time" class="form-control" required>
+      </div>
+      <div class="col-md-4">
+        <select class="form-select" required>
+          <option value="">No. of Guests</option>
+          <option>1 Person</option>
+          <option>2 People</option>
+          <option>3-5 People</option>
+          <option>6+ People</option>
+        </select>
+      </div>
+      <div class="col-12">
+        <textarea class="form-control" rows="3" placeholder="Special Requests (optional)"></textarea>
+      </div>
+      <div class="col-12 text-center">
+        <button type="submit" class="btn btn-primary-custom">Confirm Reservation</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonial-section">
+  <div class="container">
+    <div class="section-title">
+      <span>Testimonials</span>
+      <h2>What Our Guests Say</h2>
+    </div>
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="row justify-content-center">
+            <div class="col-md-7">
+              <div class="testimonial-card text-center">
+                <div class="stars">★★★★★</div>
+                <p>"The best biryani I've had outside of Chennai. Ambience and service were top-notch!"</p>
+                <h6 class="mb-0">— Deepika R.</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-md-7">
+              <div class="testimonial-card text-center">
+                <div class="stars">★★★★★</div>
+                <p>"Loved the paneer tikka and the staff were super friendly. Will visit again!"</p>
+                <h6 class="mb-0">— Vignesh S.</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="row justify-content-center">
+            <div class="col-md-7">
+              <div class="testimonial-card text-center">
+                <div class="stars">★★★★★</div>
+                <p>"Perfect place for family dinners. The desserts are simply irresistible."</p>
+                <h6 class="mb-0">— Meena K.</h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5>Spice Haven</h5>
+        <p>Bringing authentic flavours and warm hospitality to every table since 2005.</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-md-2">
+        <h5>Quick Links</h5>
+        <p><a href="#home">Home</a></p>
+        <p><a href="#about">About</a></p>
+        <p><a href="#menu">Menu</a></p>
+        <p><a href="#reservation">Reservation</a></p>
+      </div>
+      <div class="col-md-3">
+        <h5>Opening Hours</h5>
+        <p>Mon - Fri: 11am - 11pm</p>
+        <p>Sat - Sun: 10am - 12am</p>
+      </div>
+      <div class="col-md-3">
+        <h5>Contact</h5>
+        <p><i class="fa-solid fa-location-dot me-2"></i>Tiruppur, Tamil Nadu</p>
+        <p><i class="fa-solid fa-phone me-2"></i>+91 98765 43210</p>
+        <p><i class="fa-solid fa-envelope me-2"></i>info@spicehaven.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Spice Haven. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Menu filter
+  const filterBtns = document.querySelectorAll('#menuTabs .nav-link');
+  const menuItems = document.querySelectorAll('.menu-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      menuItems.forEach(item => {
+        item.style.display = (filter === 'all' || item.getAttribute('data-cat') === filter) ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Reservation form
+  document.getElementById('reservationForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    alert('Thank you! Your table has been reserved. We will confirm shortly via email.');
+    this.reset();
+  });
+
+  // Back to top button
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.style.display = window.scrollY > 400 ? 'block' : 'none';
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Navbar shrink on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('.navbar');
+    nav.style.padding = window.scrollY > 50 ? '8px 0' : '15px 0';
+  });
+</script>
+</body>
+</html>
